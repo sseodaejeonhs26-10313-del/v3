@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f3eb">
+  <meta name="description" content="마음의 날씨를 남기고, 나에게 맞는 작은 시작을 찾는 공간">
+  <title>오늘의 창문 · v3</title>
+  <link rel="stylesheet" href="./styles.css"><script defer src="./app.js"></script>
+</head>
+<body data-weather="2">
+  <div class="shell">
+    <header><a class="brand" href="#today"><span class="brand-icon">▦</span><span>오늘의 창문<small>TODAY’S WINDOW</small></span></a><span class="version">작은 시작, 세 번째 이야기 · v3</span></header>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="#today" data-view="today"><span aria-hidden="true">▦</span> 오늘</a>
+      <a href="#calendar" data-view="calendar"><span aria-hidden="true">▤</span> 마음 달력</a>
+      <a href="#space" data-view="space"><span aria-hidden="true">✿</span> 나의 공간</a>
+    </nav>
+    <main>
+      <section id="view-today" aria-labelledby="today-title">
+        <div class="hero">
+          <div class="hero-copy"><p class="eyebrow" id="today-label"></p><h1 id="today-title">마음에도<br><em>창문 하나.</em></h1><p>맑아도, 흐려도 괜찮아요.<br>지금의 나에게 창문을 열어주세요.</p><a class="primary pill" href="#checkin">지금 마음 남기기 <span>↘</span></a></div>
+          <div class="room" aria-hidden="true"><div class="window"><div class="sky"><i class="sun"></i><i class="cloud one"></i><i class="cloud two"></i><div class="rain"></div><div class="hills"></div></div><i class="cross"></i></div><div class="sill"></div><div class="plant">🌿</div><div class="vase"></div><span class="room-caption" id="weather-caption">마음이 머무는 작은 자리</span></div>
+        </div>
+        <section class="card checkin" id="checkin" aria-labelledby="checkin-title"><p class="eyebrow">01 · 지금의 마음</p><h2 id="checkin-title">지금, 마음의 날씨는요?</h2><p class="muted">하루에 몇 번이든 남겨도 좋아요. 이전 기록도 함께 간직해요.</p><div class="moods" id="mood-options" role="group" aria-label="지금 마음 날씨"></div><p id="checkin-feedback" class="quiet" role="status">날씨를 고르면 시간과 함께 기록돼요.</p></section>
+        <div class="today-grid">
+          <section class="card" aria-labelledby="mission-title"><p class="eyebrow">02 · 나에게 맞는 작은 시작</p><h2 id="mission-title">오늘은 이만큼만</h2><div id="mission-content"></div></section>
+          <aside class="card peach"><p class="eyebrow">잠깐 쉬어 가기</p><h2>아무것도 하지 않는<br>시간도 필요하니까요.</h2><p class="muted">기록하지 않는 날에도, 다시 돌아온 날에도<br>여기는 늘 같은 자리예요.</p><button id="rest-button" class="secondary">오늘은 쉬어 갈래요 ☾</button><p class="quiet" id="rest-feedback" role="status"></p></aside>
+        </div>
+        <section class="card" aria-labelledby="timeline-title"><div class="section-heading"><div><p class="eyebrow">03 · 오늘 남긴 순간</p><h2 id="timeline-title">작은 순간들이 모여요</h2></div><a href="#calendar" class="text-link">달력에서 보기 ↗</a></div><div id="today-timeline"></div></section>
+      </section>
+      <section id="view-calendar" hidden aria-labelledby="calendar-title"><div class="page-heading"><p class="eyebrow">마음의 발자국</p><h1 id="calendar-title">나의 마음 달력</h1><p class="muted">날짜를 눌러 그날의 날씨와 작은 시작을 돌아봐요.</p></div><div class="calendar-layout"><section class="card"><div class="month-nav"><button id="prev-month" class="icon-button" aria-label="이전 달">‹</button><h2 id="month-label" aria-live="polite"></h2><button id="next-month" class="icon-button" aria-label="다음 달">›</button></div><div class="weekdays" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div><div id="calendar-days" class="calendar-days" role="group" aria-labelledby="month-label"></div><p class="quiet">날씨는 그날 마지막으로 남긴 기분이에요. ●는 활동이나 메모가 있는 날이에요.</p></section><section class="card day-detail" aria-labelledby="day-title"><p class="eyebrow">이날의 이야기</p><h2 id="day-title"></h2><div id="day-timeline"></div><form id="note-form"><label for="day-note">한 줄 메모 <span class="quiet">선택 사항</span></label><textarea id="day-note" maxlength="500" rows="3" placeholder="그날 기억하고 싶은 순간이 있나요?"></textarea><div class="note-actions"><span class="quiet">최대 500자</span><button class="primary" type="submit">메모 저장</button></div><p id="note-feedback" class="quiet" role="status"></p></form></section></div></section>
+      <section id="view-space" hidden aria-labelledby="space-title"><div class="page-heading"><p class="eyebrow">나의 속도로</p><h1 id="space-title">나의 공간</h1><p class="muted">어떤 날씨의 나라도 편안하게 머물 수 있도록.</p></div><div class="space-grid"><section class="card"><p class="eyebrow">지금까지 남긴 마음</p><h2>나만의 작은 발자국</h2><div id="stats" class="stats"></div><p class="quiet">숫자는 평가가 아니에요. 쉬어 간 날도 그대로 소중해요.</p></section><section class="card peach"><p class="eyebrow">편안한 화면</p><h2>잔잔하게 머물기</h2><label class="toggle"><input type="checkbox" id="reduce-motion"> 창밖 움직임 줄이기</label><p class="quiet">기기의 움직임 줄이기 설정도 함께 적용돼요.</p></section><section class="card"><p class="eyebrow">나의 기록 보관</p><h2>기록은 이 브라우저에</h2><p class="muted">기분과 메모는 서버로 전송하지 않아요. 브라우저 데이터를 지우거나 다른 주소로 접속하면 기존 기록이 보이지 않을 수 있어요.</p><button id="export-button" class="secondary">기록 파일 내려받기 ↓</button><p class="quiet">사진 원본은 기록 파일에 포함되지 않아요.</p></section><section class="card"><p class="eyebrow">오늘의 한 문장</p><h2>다시 온 것만으로도.</h2><p class="quote">“오늘의 속도는<br>오늘의 내가 정해도 괜찮아요.”</p><p class="quiet">이 공간에서 준비한 응원 문구예요.</p></section></div></section>
+    </main>
+    <footer><span>오늘의 창문 <b>v3</b> · 나의 속도로, 작은 시작</span><span>자기 돌봄을 위한 공간이며 진단이나 치료를 제공하지 않아요.</span></footer>
+  </div><p id="app-status" class="toast" role="status" hidden></p>
+</body></html>
